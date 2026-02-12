@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Ciudad en Crecimiento</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🏙️ Mini Ciudad en Crecimiento</h1>
+            <div id="score">Puntuación: <span id="score-value">0</span></div>
+        </header>
+        
+        <main>
+            <div id="game-container">
+                <div id="pixi-container"></div>
+            </div>
+            
+            <aside id="ui-panel">
+                <div id="grid-config" class="config-section">
+                    <h3>⚙️ Configuración de Partida</h3>
+                    <div class="grid-size-selector">
+                        <label for="grid-size">Tamaño de la Cuadrícula:</label>
+                        <select id="grid-size">
+                            <option value="4">4x4 (Rápido - 16 turnos)</option>
+                            <option value="5">5x5 (Corto - 25 turnos)</option>
+                            <option value="6" selected>6x6 (Normal - 36 turnos)</option>
+                            <option value="7">7x7 (Largo - 49 turnos)</option>
+                            <option value="8">8x8 (Épico - 64 turnos)</option>
+                            <option value="10">10x10 (Masivo - 100 turnos)</option>
+                        </select>
+                        <button id="new-game-btn">🆕 Nueva Partida</button>
+                    </div>
+                </div>
+
+                <div id="building-options">
+                    <h3>Edificios Disponibles:</h3>
+                    <div id="building-choices"></div>
+                </div>
+                
+                <div id="game-info">
+                    <div>Turnos restantes: <span id="turns-left">36</span></div>
+                    <div>Tamaño: <span id="current-grid-size">6x6</span></div>
+                    <button id="reset-btn">🔄 Reiniciar Partida</button>
+                    
+                    <div id="performance-toggle" style="margin-top: 15px;">
+                        <label>
+                            <input type="checkbox" id="show-performance" style="margin-right: 5px;">
+                            Mostrar rendimiento
+                        </label>
+                    </div>
+                    
+                    <div id="performance-info" style="display: none; margin-top: 10px; font-size: 0.85em; color: #666;">
+                        <div>FPS: <span id="fps-display">60</span></div>
+                        <div>Edificios: <span id="buildings-count">0</span></div>
+                        <div id="performance-status" class="performance-excellent">Rendimiento: Excelente</div>
+                        <div id="optimization-tips" style="margin-top: 5px; font-size: 0.8em;"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html> 
